@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strokeproof · Stroke review</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg width="38" height="36" viewBox="0 0 38 36" aria-hidden="true"><path stroke="currentColor" stroke-width="4" d="M2 14v8m7-15v22m7-28v34m7-25v16m7-21v26"/><path stroke="#ed6625" stroke-width="4" d="M36 14v8"/></svg>Strokeproof</div>
+<span class="local">Local analysis</span>
+<button id="export" disabled><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Export audit CSV</button>
+</div></header>
+<main>
+<section class="toolbar">
+<div><span class="eyebrow" id="type">Synthetic sample</span><h1 id="name">Quiet stroke</h1></div>
+<div class="inputs"><select id="sample" aria-label="Choose synthetic sample">
+<option value="miss">Quiet stroke</option><option value="rest">True pause</option><option value="noise">Noisy signal</option><option value="silent">Silence</option>
+<option value="file" hidden disabled>Local WAV</option></select>
+<button id="open"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 16V4h6l2 2h8v10H2Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Open WAV</button>
+<input type="file" id="file" accept=".wav,audio/wav" hidden></div>
+</section>
+<p id="error" role="alert" hidden></p>
+<section class="card">
+<div class="summary"><h2>Signal overview</h2><span id="meta"></span>
+<div class="stats"><span>Baseline <b id="base"></b></span><span>Model <b id="model"></b></span><span>Reviewed <b id="total"></b></span></div></div>
+<canvas id="overview" aria-label="Full waveform with baseline, model and reviewed stroke markers. Use the time slider below to inspect."></canvas>
+<div class="transport"><button id="prev" aria-label="Previous marker" title="Previous marker">‹</button>
+<output id="time" for="seek"></output><input type="range" id="seek" min="0" max="1" step="any" value="0" aria-label="Inspection time in seconds"><button id="next" aria-label="Next marker" title="Next marker">›</button>
+<button id="gap">Next gap</button></div>
+</section>
+<section class="detail card">
+<div class="scope"><div><h2>Stroke detail</h2><span id="scale"></span></div>
+<canvas id="zoom" aria-label="Magnified waveform centered on inspection time"></canvas></div>
+<div class="review"><div aria-live="polite"><div id="status" class="eyebrow"></div><h2 id="heading"></h2><p id="reading"></p><p id="hint"></p></div>
+<p id="truth" role="status" hidden></p><div class="actions"><button id="edit" disabled>Add stroke</button><button id="keep" hidden>Keep empty</button><button id="undo" disabled>↶ Undo</button></div></div>
+</section>
+<div class="tips"><span>Click either waveform to inspect. Use ← → to fine-tune by 1 ms, Shift for 10 ms.</span><span id="period"></span></div>
+<details><summary>Reading the signal &amp; WAV requirements</summary>
+<p>Peak compares the largest absolute sample within 40 ms of the cursor with the largest in the two adjacent 70 ms flanks, on a 0 to 1 scale. An increase alone cannot establish a stroke. Each tick represents a stroke. Compare the baseline and model rows with your reviewed count, which starts from the model. Orange diamonds suggest gaps. Choose Keep empty to dismiss a proposed gap without changing the count. The first decision reveals the known count for synthetic samples. Within 20 ms of a reviewed stroke, the edit button targets that stroke. Use the chevrons to visit markers, including baseline detections. Add or remove at the cursor, then export your audit before switching recordings. Edits stay in memory.</p>
+<p>Open an uncompressed integer PCM WAV, mono or stereo, 8/16/24/32-bit, 8–192 kHz. Maximum 32 MiB, 120 seconds and 6 million frames. Stereo is averaged to mono. Files stay on this device. No playback.</p></details>
+<details id="fallback" hidden><summary>CSV copy for this export</summary>
+<p>If the download is blocked, select the text and save it as a .csv file.</p>
+<textarea readonly aria-label="Audit CSV" rows="6" style="width:100%"></textarea></details>
+<noscript>Enable JavaScript to inspect a recording.</noscript>
+</main>
+</body></html>
